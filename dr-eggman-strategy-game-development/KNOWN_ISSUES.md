@@ -1,0 +1,25 @@
+# Known Issues & Future Polish Backlog
+
+Items noticed during development and auditing that are saved for a later pass:
+
+## Gameplay & Balance
+1. **No direct orbital recapture of the Master Emerald:** Once stolen, the Master Emerald stays inside the Death Egg unless returned during `ev_knuckles_fury`. Knuckles does aggressively attack your surface bases (`knucklesVendetta = 100`), but he/Sonic cannot yet launch an actual orbital raid on the Death Egg to recapture it.
+2. **Blaze respawn/cooldown pacing for all 7 Sol Emeralds:** Blaze fetches the next Sol Emerald at a `45%` chance per turn when idle off cooldown (plus 2 Sol Rift events). Collecting all 7 Sol Emeralds can still take quite a few turns compared to Chaos Emeralds if the player wants to finish with the Sol set; adding 2–3 more Sol Rift events or a dedicated Sol tracking lead would smooth this out.
+3. **Sol Emeralds have no separate storage choice:** Unlike Chaos Emeralds (Death Egg / Generator / Eggmobile), captured Sol Emeralds automatically route straight to the Death Egg vault and do not currently contribute to containment overload/repulsion.
+4. **Blaze/Silver/Master Emerald rival synergy:** `ev_knuckles_fury` and `ev_sol_rift` work great individually, but if the player steals the Master Emerald *before* meeting Shadow or Blaze, those later dialogues don't yet react to you already holding the Master Emerald.
+5. **Save key bumped without migration:** `SAVE_KEY` moved from `eggman_sovereign_save_v2` to `eggman_sovereign_save_v3` so older saves missing `solEmeralds` / `masterEmerald` won't crash. Previous `v2` saves are not automatically migrated.
+6. **G.U.N. late-game stalemate:** If the player clears all G.U.N. cities but still has `< 60%` of the 44 locations, G.U.N. stops spawning corps cleanly, leaving only neutral garrisons and Hero raids until the victory threshold is crossed.
+
+## Visuals & UI
+7. **No headless browser screenshot check in sandbox:** Chromium/Playwright is unavailable in this build environment, so the new top-bar dual-row Emeralds + Master Emerald layout, circular map portraits, and Blackout minigame layouts were verified via TypeScript, static review, and texture crops rather than live rendered screenshots. Double-check narrow `1280px` (`xl`) screens when **both** Sol Emeralds and Master Emerald are unlocked to ensure the top bar doesn't feel tight next to the 5 navigation tabs.
+8. **3D Death Egg orbiting gems:** Vaulted Chaos Emeralds physically orbit the 3D Death Egg model, while vaulted Sol Emeralds and the Master Emerald are currently shown in the HUD and Death Egg vault panel (and the crystal vanishes off 3D Angel Island), not yet as distinct 3D meshes orbiting the Death Egg.
+9. **Political filter shader cost on mobile GPUs:** `PLANET_FRAG` runs a `MAX_SITES = 44` Voronoi loop per fragment in Political mode and `MAX_EMERALDS = 10` in Scanner mode. Desktop GPUs handle this easily at 60fps, but low-end mobile devices may benefit from reducing the DPR cap (`Math.min(dpr, 1.5)`) or moving the Voronoi control map to a small updated offscreen canvas texture.
+10. **Crowded pins when 4+ units share one sector:** The circular portrait fan radius was increased to `38px`, which handles 1–3 friendly + 1–3 rival units cleanly, but stacking 5+ units on a single small sector while zoomed far out on the globe can still slightly overlap.
+11. **Original raw map snow/crater specks:** Two tiny bright dots in the far northwest forest (`u≈0.14, v≈0.25`) exist in the source GitHub PNG itself and were left intact to stay faithful to the original artwork; they could optionally be inpainted later if undesired.
+12. **Hover tooltip shows base rival power:** Hovering a rival portrait pin on the map displays `r.power` (base) rather than `getRivalCombatPower(state, r)` (which includes Act scaling and Emerald/Tornado-X/Diablon buffs); the actual intercept modal and Location Drawer show the exact effective `PWR`.
+
+## Update v4 Additions
+13. **Squad raid visual grouping:** All rivals in one sector now attack as one squad mechanically, but their map pins still fan out as individual portraits rather than drawing an explicit "squad bracket" around them. A bracket/banner would make the team-up even clearer.
+14. **Death Egg raid event has one queue entry:** `deathegg_raid` is one-shot (`seenEvents`), so after the first assault the pressure meter can reach 100% again and reset without a fresh cutscene (the mechanical damage still applies). Adding a second, harder repeat-assault event would avoid that repetition.
+15. **`master_disappearance` false-trail if ignored:** Choosing "ignore" hides the Master Emerald at Shamar but does not immediately spawn a mystery; the player can only recover it via later generic exploration/debug until a specific lead is generated.
+16. **Cross-realm incident randomness:** The interference incident fires with an `82%` chance per dangerous placement (verified 11/12 in testing). The remaining 18% is intentionally silent suspense, but the player receives no explicit "something almost happened" hint on that path.

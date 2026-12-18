@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Tektur', 'Exo 2', sans-serif;
+    --font-ui: 'Exo 2', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --egg-crimson: #ff1f4b;
+    --egg-crimson-deep: #a90c2b;
+    --egg-amber: #f5b324;
+    --gun-cobalt: #2b9cff;
+    --neutral-emerald: #18d98a;
+    --crisis-orange: #ff7a1a;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #04070e;
+    font-family: var(--font-ui);
+    color: #eef2f8;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid, high-contrast obsidian-titanium Eggman HUD surfaces (zero washed-out transparency!) */
+.egg-panel {
+  background: linear-gradient(165deg, #101624 0%, #090d16 100%);
+  border: 1.5px solid #2b3852;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.egg-panel-crimson {
+  background: linear-gradient(165deg, #1c0c15 0%, #0b0910 100%);
+  border: 1.5px solid #8a1d37;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.88),
+    0 0 28px rgba(255, 31, 75, 0.16),
+    inset 0 1px 0 rgba(255, 110, 140, 0.22);
+}
+
+.egg-card {
+  background: #0e1422;
+  border: 1px solid #253149;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.egg-card-crimson {
+  background: #170b13;
+  border: 1px solid #5c192b;
+}
+
+.egg-scrim {
+  background: rgba(3, 5, 11, 0.78);
+}
+
+.egg-cut {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.egg-cut-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.egg-cut-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+/* Subtle hazard stripe accent */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 179, 36, 0.22),
+    rgba(245, 179, 36, 0.22) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+.hazard-stripe-red {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 31, 75, 0.28),
+    rgba(255, 31, 75, 0.28) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Subtle metallic scanline texture */
+.hud-scan {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 50%,
+    rgba(0, 0, 0, 0.03) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Custom slim crimson scrollbar */
+.egg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.egg-scroll::-webkit-scrollbar-track {
+  background: #070a12;
+}
+.egg-scroll::-webkit-scrollbar-thumb {
+  background: #9f1239;
+  border-radius: 3px;
+}
+.egg-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ff1f4b;
+}
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring-fast {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.9); opacity: 0; }
+}
+.animate-pulse-ring-fast {
+  animation: pulse-ring-fast 1.0s cubic-bezier(0.15, 0.85, 0.25, 1) infinite;
+}
+
+@keyframes emerald-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+.animate-emerald-float {
+  animation: emerald-float 2.8s ease-in-out infinite;
+}
+
+@keyframes chaos-flash {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  38% { opacity: 0.96; }
+  100% { opacity: 0; }
+}
+.animate-chaos-flash {
+  animation: chaos-flash 1.85s ease-out forwards;
+}
+
+@keyframes blackout-flicker {
+  0%, 100% { opacity: 0.94; }
+  18% { opacity: 0.55; }
+  20% { opacity: 0.96; }
+  47% { opacity: 0.90; }
+  49% { opacity: 0.42; }
+  51% { opacity: 0.96; }
+  78% { opacity: 0.88; }
+  80% { opacity: 0.65; }
+  81% { opacity: 0.97; }
+}
+.animate-blackout-flicker {
+  animation: blackout-flicker 3.6s linear infinite;
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up-fade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slide-left-fade {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-left {
+  animation: slide-left-fade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-radar-spin {
+  animation: radar-spin 7s linear infinite;
+}
+
+.map-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  cursor: pointer;
+}
